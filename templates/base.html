@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gestion des étudiants{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="{{ url_for('index') }}">🎓 Gestion des étudiants</a>
+    <a href="{{ url_for('index') }}">Liste</a>
+    <a href="{{ url_for('statistiques') }}">Statistiques</a>
+    {% if est_admin() %}
+      <a href="{{ url_for('ajouter') }}">Ajouter</a>
+      <a href="{{ url_for('export_csv') }}">Export CSV</a>
+      <a href="/db-admin/">Base de données</a>
+      <form method="post" action="{{ url_for('logout') }}" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="link">Déconnexion</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Connexion admin</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

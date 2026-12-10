@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Connexion administrateur</h1>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Identifiant <input name="username" required autofocus></label>
+  <label>Mot de passe <input type="password" name="password" required></label>
+  <button class="btn primary">Se connecter</button>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ titre }}</h1>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Numéro (unique)
+    <input name="numero" required value="{{ e.numero or '' }}"></label>
+  <label>Nom <input name="nom" required value="{{ e.nom or '' }}"></label>
+  <label>Prénom <input name="prenom" required value="{{ e.prenom or '' }}"></label>
+  <label>Email <input type="email" name="email" required value="{{ e.email or '' }}"></label>
+  <label>Filière
+    <input name="filiere" list="filieres" required value="{{ e.filiere or '' }}">
+    <datalist id="filieres">{% for f in FILIERES %}<option value="{{ f }}">{% endfor %}</datalist>
+  </label>
+  <label>Niveau d'études
+    <select name="niveau" required>
+      <option value="">—</option>
+      {% for n in NIVEAUX %}<option {{ 'selected' if n == e.niveau }}>{{ n }}</option>{% endfor %}
+    </select>
+  </label>
+  <div class="row">
+    <button class="btn primary">Enregistrer</button>
+    <a href="{{ url_for('index') }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

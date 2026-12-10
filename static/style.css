@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f4f5f9;color:#1f2937}
+header{background:#312e81}
+nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:.8rem 1.2rem;max-width:1100px;margin:auto}
+nav a,nav .link{color:#e0e7ff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+nav a:hover,nav .link:hover{color:#fff}
+.brand{font-weight:700;color:#fff!important;margin-right:auto}
+main{max-width:1100px;margin:1.5rem auto;padding:0 1rem}
+h1 small{color:#6b7280;font-weight:400}
+.card{background:#fff;border-radius:10px;padding:1.2rem;box-shadow:0 1px 3px #0001}
+.form{max-width:480px;display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
+input,select{padding:.55rem;border:1px solid #cbd5e1;border-radius:6px;font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;align-items:center}
+.filters input[type=search]{flex:1;min-width:200px}
+button,.btn{padding:.5rem .9rem;border:0;border-radius:6px;background:#e5e7eb;cursor:pointer;
+  text-decoration:none;color:#111;font:inherit;display:inline-block}
+.primary{background:#4f46e5;color:#fff}.danger{background:#ef4444;color:#fff}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 1px 3px #0001}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid #eef0f4}
+th{background:#f9fafb;font-size:.85rem;text-transform:uppercase;color:#6b7280}
+.actions{white-space:nowrap}.inline{display:inline}.empty{text-align:center;color:#6b7280}
+.row{display:flex;gap:1rem;align-items:center}
+.flash{padding:.7rem 1rem;border-radius:6px;margin-bottom:1rem}
+.success{background:#d1fae5}.danger.flash{background:#fee2e2;color:#111}.warning{background:#fef3c7}.info{background:#dbeafe}
+.kpi{font-size:1.1rem;margin-bottom:1rem}.kpi span{font-size:2.5rem;font-weight:700;color:#4f46e5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+canvas{max-height:260px;margin-top:1rem}
+@media(max-width:600px){nav{gap:.6rem}}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Statistiques</h1>
+<div class="kpi"><span>{{ total }}</span> étudiants au total</div>
+
+<div class="grid">
+  <section class="card">
+    <h2>Par filière</h2>
+    <table>
+      <tr><th>Filière</th><th>Nombre</th><th>%</th></tr>
+      {% for k, v in par_filiere %}
+      <tr><td>{{ k }}</td><td>{{ v }}</td><td>{{ (100 * v / total)|round(1) if total }}</td></tr>
+      {% endfor %}
+    </table>
+    <canvas id="c1"></canvas>
+  </section>
+  <section class="card">
+    <h2>Par niveau</h2>
+    <table>
+      <tr><th>Niveau</th><th>Nombre</th><th>%</th></tr>
+      {% for k, v in par_niveau %}
+      <tr><td>{{ k }}</td><td>{{ v }}</td><td>{{ (100 * v / total)|round(1) if total }}</td></tr>
+      {% endfor %}
+    </table>
+    <canvas id="c2"></canvas>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const f = {{ par_filiere | tojson }}, n = {{ par_niveau | tojson }};
+  const colors = ['#4f46e5','#06b6d4','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899'];
+  if (window.Chart) {
+    new Chart(document.getElementById('c1'), {type:'doughnut',
+      data:{labels:f.map(x=>x[0]), datasets:[{data:f.map(x=>x[1]), backgroundColor:colors}]}});
+    new Chart(document.getElementById('c2'), {type:'bar',
+      data:{labels:n.map(x=>x[0]), datasets:[{label:'Étudiants', data:n.map(x=>x[1]), backgroundColor:colors[0]}]},
+      options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks:{precision:0}}}}});
+  }
+</script>
+{% endblock %}
