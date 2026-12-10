@@ -22,9 +22,9 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-key-a-changer")
 
 db_url = os.environ.get("DATABASE_URL", "sqlite:///etudiants.db")
+db_url = db_url.strip().strip('"').strip("'")  # enlève espaces/guillemets parasites
 if db_url.startswith("postgres://"):  # ancien format fourni par certains hébergeurs
-    db_url = db_url.replace("postgres://", "postgresql://", 1)
-app.config["SQLALCHEMY_DATABASE_URI"] = db_url
+    db_url = db_url.replace("postgres://", "postgresql://", 1)app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
